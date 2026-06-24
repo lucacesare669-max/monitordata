@@ -29,6 +29,10 @@ public class Device {
         this.type = type;
     }
 
+    public Device() {
+        
+    }
+
     @ManyToOne
     private User owner;
     
@@ -105,6 +109,19 @@ public class Device {
 
     public void setOwner(User owner) {
         this.owner = owner;
+    }
+
+    public void updateDevi(DeviceUpdate deviceUpdate) {
+        this.setName(deviceUpdate.name());
+    }
+
+    public static Device from(Device deviceCreate, User owner) {
+       Device device = new Device();
+       device.setName (deviceCreate.getName());
+       device.setCode (deviceCreate.getCode());
+       device.setType (deviceCreate.getType());
+       device.setOwner(owner);
+       return device;
     }
 
 }

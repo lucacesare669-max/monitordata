@@ -78,6 +78,12 @@ public class User {
         return sb.toString();
     }
 
+
+
+    public void updateFrom(UserUpdate userUpdate) {
+        this.setFullName(userUpdate.fullname());
+    }
+
     
     
 
